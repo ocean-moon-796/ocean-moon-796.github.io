@@ -1,0 +1,550 @@
+{% extends "base.html" %}
+{% block title %}ステラソラ 依頼シミュレーター{% endblock %}
+{% block content %}
+<style>
+.select-com{
+    color: white;
+}
+
+.toggle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+}
+
+.toggle input {
+    display: none;
+}
+
+.toggle img {
+    width: 80px;
+
+    filter: grayscale(50%);
+    opacity: 1;
+
+    transition: 0.2s;
+    
+}
+
+.toggle input:checked + img {
+    filter: grayscale(0%);
+    opacity: 1;
+    background-color: LightSkyBlue;
+}
+
+.description {
+    margin-top: 5px;
+    font-size: 14px;
+    text-align: center;
+    color: white;
+    display: none;
+}
+
+.icon-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 120px);
+    gap: 20px;
+    justify-content: center;
+}
+
+.exclude-label{
+    color: white;
+}
+
+.tr-name{
+    color:white;
+    text-align: center;
+}
+
+.trek-icon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 0px;
+    justify-content: center;
+}
+.toggle-ex {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+}
+
+.toggle-ex input {
+    display: none;
+}
+
+.toggle-ex img {
+    width: 50px;
+
+    filter: grayscale(100%);
+    opacity: 0.5;
+
+    transition: 0.2s;
+}
+
+.toggle-ex input:checked + img {
+    filter: grayscale(0%);
+    opacity: 1;
+}
+
+.search-button{
+  appearance: button;
+  backface-visibility: hidden;
+  background-color: #405cf5;
+  border-radius: 6px;
+  border-width: 0;
+  box-shadow: rgba(50, 50, 93, .1) 0 0 0 1px inset,rgba(50, 50, 93, .1) 0 2px 5px 0,rgba(0, 0, 0, .07) 0 1px 1px 0;
+  box-sizing: border-box;
+  color: #fff;
+  cursor: pointer;
+  font-family: -apple-system,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Ubuntu,sans-serif;
+  font-size: 100%;
+  height: 44px;
+  line-height: 1.15;
+  margin: 12px 0 0;
+  outline: none;
+  overflow: hidden;
+  padding: 0 25px;
+  position: relative;
+  text-align: center;
+  text-transform: none;
+  transform: translateZ(0);
+  transition: all .2s,box-shadow .08s ease-in;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  width: 100%;
+}
+
+.item-label{
+    font-size: 25px;
+    text-align: center;
+    color: white;
+}
+
+.reset-button{
+  background-color: #EA4C89;
+  border-radius: 8px;
+  border-style: none;
+  box-sizing: border-box;
+  color: #FFFFFF;
+  cursor: pointer;
+  display: inline-block;
+  font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  height: 40px;
+  line-height: 20px;
+  list-style: none;
+  margin: 0;
+  outline: none;
+  padding: 10px 16px;
+  position: relative;
+  text-align: center;
+  text-decoration: none;
+  transition: color 100ms;
+  vertical-align: baseline;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  margin-bottom: 10px;
+  
+}
+
+
+</style>
+<div class="all">
+<div class="top"> 
+<h1 align="center" class="select-com">Select Commissions</h1>
+
+<form method="POST" 
+action="{{ url_for('views.result') }}">
+<div class="icon-grid">
+
+<label class="toggle">
+    <input type="checkbox" name="requirements" value="guide">
+    <img src="{{ url_for('static', filename='images/guide.png') }}" alt="Guide">
+    <span class="description">巡遊者ガイド</span>
+</label>
+
+<label class="toggle">
+    <input type="checkbox" name="requirements" value="disk">
+    <img src="{{ url_for('static', filename='images/disc.png') }}" alt="Disc">
+    <span class="description">レコード</span>
+</label>
+
+<label class="toggle">
+    <input type="checkbox" name="requirements" value="dorra">
+    <img src="{{ url_for('static', filename='images/dorra.png') }}" alt="Dorra">
+    <span class="description">ドーラ</span>
+</label>
+</div>
+
+<p class="item-label">基本アイテム(掲示板)</p>
+
+<div class="icon-grid">
+<label class="toggle">
+    <input type="checkbox" name="requirements" value="count">
+    <img src="{{ url_for('static', filename='images/count.png') }}" alt="Count">
+    <span class="description">男爵</span>
+</label>
+
+<label class="toggle">
+    <input type="checkbox" name="requirements" value="hat">
+    <img src="{{ url_for('static', filename='images/hat.png') }}" alt="Hat">
+    <span class="description">帽子</span>
+</label>
+
+<label class="toggle">
+    <input type="checkbox" name="requirements" value="lumen">
+    <img src="{{ url_for('static', filename='images/lumen.png') }}" alt="Lumen">
+    <span class="description">電球</span>
+</label>
+</div>
+
+<p class="item-label">巡遊者昇格素材(世界探訪)</p>
+
+<div class="icon-grid">
+<label class="toggle">
+    <input type="checkbox" name="requirements" value="fire">
+    <img src="{{ url_for('static', filename='images/fire.png') }}" alt="Fire">
+    <span class="description">ドボ</span>
+</label>
+
+<label class="toggle">
+    <input type="checkbox" name="requirements" value="ghost">
+    <img src="{{ url_for('static', filename='images/ghost.png') }}" alt="Ghost">
+    <span class="description">ラビッシュ</span>
+</label>
+
+<label class="toggle">
+    <input type="checkbox" name="requirements" value="light">
+    <img src="{{ url_for('static', filename='images/light.png') }}" alt="Light">
+    <span class="description">薄光</span>
+</label>
+</div>
+
+<p class="item-label">ロスレコ昇格素材(星骸討伐)</p>
+
+<div class="icon-grid">
+<label class="toggle">
+    <input type="checkbox" name="requirements" value="rhythm">
+    <img src="{{ url_for('static', filename='images/rhythm.png') }}" alt="Rythm">
+    <span class="description">音楽</span>
+</label>
+
+<label class="toggle">
+    <input type="checkbox" name="requirements" value="barrage">
+    <img src="{{ url_for('static', filename='images/barrage.png') }}" alt="Barrage">
+    <span class="description">弾幕</span>
+</label>
+
+<label class="toggle">
+    <input type="checkbox" name="requirements" value="fighting">
+    <img src="{{ url_for('static', filename='images/fighting.png') }}" alt="Fighting">
+    <span class="description">格闘</span>
+</label>
+</div>
+<p class="item-label">スキルカセット(技術指導)</p>
+
+<br />
+</div>
+<div class="bottom">
+
+<h2 align="center" class="exclude-label">
+未所持、またはレベル70未満の巡遊者を選択して除外
+</h2>
+<button type="button" id="reset-exclusions" class="reset-button">除外リセット</button>
+<div class="trek-icon-grid">
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="1" checked>
+        <img src="{{ url_for('static', filename='images/Nanoha-head-xxl.png') }}">
+        <span class="tr-name">ナノハ</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="2" checked>
+        <img src="{{ url_for('static', filename='images/Gerie-head-xxl.png') }}">
+        <span class="tr-name">グレイ</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="3" checked>
+        <img src="{{ url_for('static', filename='images/Shia-head-xxl.png') }}">
+        <span class="tr-name">シア</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="4" checked>
+        <img src="{{ url_for('static', filename='images/Chitose-head-xxl.png') }}">
+        <span class="tr-name">チトセ</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="5" checked>
+        <img src="{{ url_for('static', filename='images/Fuyuka-head-xxl.png') }}">
+        <span class="tr-name">フユカ</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="6" checked>
+        <img src="{{ url_for('static', filename='images/Firenze-head-xxl.png') }}">
+        <span class="tr-name">フィレン</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="7" checked>
+        <img src="{{ url_for('static', filename='images/Wraith-head-xxl.png') }}">
+        <span class="tr-name">レイス</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="8" checked>
+        <img src="{{ url_for('static', filename='images/Sparkla-head-xxl.png') }}">
+        <span class="tr-name">スパクル</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="36" checked>
+        <img src="{{ url_for('static', filename='images/Chaton-head-xxl.png') }}">
+        <span class="tr-name">シャトン</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="38" checked>
+        <img src="{{ url_for('static', filename='images/Karin-head-xxl.png') }}">
+        <span class="tr-name">カリン</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="10" checked>
+        <img src="{{ url_for('static', filename='images/Chixia-head-xxl.png') }}">
+        <span class="tr-name">チーシア</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="11" checked>
+        <img src="{{ url_for('static', filename='images/Freesia-head-xxl.png') }}">
+        <span class="tr-name">フリージア</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="12" checked>
+        <img src="{{ url_for('static', filename='images/Mistique-head-xxl.png') }}">
+        <span class="tr-name">ミスティ</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="13" checked>
+        <img src="{{ url_for('static', filename='images/Minova-head-xxl.png') }}">
+        <span class="tr-name">ミネルバ</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="14" checked>
+        <img src="{{ url_for('static', filename='images/Nazuka-head-xxl.png') }}">
+        <span class="tr-name">ナツカ</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="15" checked>
+        <img src="{{ url_for('static', filename='images/Snowish_Laru-head-xxl.png') }}">
+        <span class="tr-name">ラール（聖夜）</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="16" checked>
+        <img src="{{ url_for('static', filename='images/Springseek_Coronis-head-xxl.png') }}">
+        <span class="tr-name">クルニス（華服）</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="17" checked>
+        <img src="{{ url_for('static', filename='images/Donna-head-xxl.png') }}">
+        <span class="tr-name">トーナ</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="18" checked>
+        <img src="{{ url_for('static', filename='images/Otoha-head-xxl.png') }}">
+        <span class="tr-name">オトハ</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="19" checked>
+        <img src="{{ url_for('static', filename='images/Firefly-head-xxl.png') }}">
+        <span class="tr-name">ホタル</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="9" checked>
+        <img src="{{ url_for('static', filename='images/Nazuna-head-xxl.png') }}">
+        <span class="tr-name">ナズナ</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="37" checked>
+        <img src="{{ url_for('static', filename='images/Suntide_Willow-head-xxl.png') }}">
+        <span class="tr-name">ウィロー（水着）</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="20" checked>
+        <img src="{{ url_for('static', filename='images/Laru-head-xxl.png') }}">
+        <span class="tr-name">ラール</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="21" checked>
+        <img src="{{ url_for('static', filename='images/Amber-head-xxl.png') }}">
+        <span class="tr-name">コハク</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="22" checked>
+        <img src="{{ url_for('static', filename='images/Noya-head-xxl.png') }}">
+        <span class="tr-name">セイナ</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="23" checked>
+        <img src="{{ url_for('static', filename='images/Caramel-head-xxl.png') }}">
+        <span class="tr-name">キャラメル</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="24" checked>
+        <img src="{{ url_for('static', filename='images/Shimiao-head-xxl.png') }}">
+        <span class="tr-name">シーミャオ</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="30" checked>
+        <img src="{{ url_for('static', filename='images/Canace-head-xxl.png') }}">
+        <span class="tr-name">カナーチェ</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="31" checked>
+        <img src="{{ url_for('static', filename='images/Coronis-head-xxl.png') }}">
+        <span class="tr-name">クルニス</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="32" checked>
+        <img src="{{ url_for('static', filename='images/Kasimira-head-xxl.png') }}">
+        <span class="tr-name">カシミラ</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="33" checked>
+        <img src="{{ url_for('static', filename='images/Ridge-head-xxl.png') }}">
+        <span class="tr-name">レイセン</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="34" checked>
+        <img src="{{ url_for('static', filename='images/Iris-head-xxl.png') }}">
+        <span class="tr-name">アヤメ</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="35" checked>
+        <img src="{{ url_for('static', filename='images/Jinglin-head-xxl.png') }}">
+        <span class="tr-name">ジンリン</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="25" checked>
+        <img src="{{ url_for('static', filename='images/Teresa-head-xxl.png') }}">
+        <span class="tr-name">テレサ</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="26" checked>
+        <img src="{{ url_for('static', filename='images/Tilia-head-xxl.png') }}">
+        <span class="tr-name">ティリア</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="27" checked>
+        <img src="{{ url_for('static', filename='images/Ann-head-xxl.png') }}">
+        <span class="tr-name">アンズ</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="28" checked>
+        <img src="{{ url_for('static', filename='images/Flora-head-xxl.png') }}">
+        <span class="tr-name">フローラ</span>
+    </label>
+
+    <label class="toggle-ex">
+             <input type="checkbox"
+               name="included_chars" value="29" checked>
+        <img src="{{ url_for('static', filename='images/Cosette-head-xxl.png') }}">
+        <span class="tr-name">コゼット</span>
+    </label>
+
+</div>
+<button onclick="resutlt.html" class="search-button">
+結果を表示
+</button>
+</form>
+</div>
+</div>
+
+
+<script>
+document.getElementById("reset-exclusions")
+    .addEventListener("click", function() {
+
+        const exclusionBoxes =
+            document.querySelectorAll(
+                'input[name="included_chars"]'
+            );
+
+        exclusionBoxes.forEach(box => {
+            box.checked = true;
+        });
+
+    });
+</script>
+{% endblock %}
