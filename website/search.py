@@ -47,7 +47,9 @@ trekkers = [
     Trekker(8, "att", "cre"),
     Trekker(11, "bal", "cre"),
     Trekker(1, "att", "inq"),
-    Trekker(36, "att", "cre")
+    Trekker(36, "att", "cre"),     
+    Trekker(37, "sup", "ste"),
+    Trekker(38, "att", "cre"),
 ]
 
 trekker_names = {
@@ -62,7 +64,8 @@ trekker_names = {
     25: 'Teresa', 26: 'Tilia', 27: 'Ann', 
     28: 'Flora', 29: 'Cosette', 30: 'Canace', 
     31: 'Coronis', 32: 'Kasimira', 33: 'Ridge', 
-    34: 'Iris', 35: 'Jinglin', 36: 'Chaton'
+    34: 'Iris', 35: 'Jinglin', 36: 'Chaton', 
+    37: 'Suntide Willow', 38: 'Karin'
     }
 
 @dataclass(frozen=True)
